@@ -41,6 +41,18 @@
         <url-pattern>/fetch</url-pattern>
     </servlet-mapping>
     
+    <!-- RedirectServlet Declaration -->
+    <servlet>
+        <servlet-name>RedirectServlet</servlet-name>
+        <servlet-class>RedirectServlet</servlet-class>
+    </servlet>
+    
+    <!-- RedirectServlet Mapping -->
+    <servlet-mapping>
+        <servlet-name>RedirectServlet</servlet-name>
+        <url-pattern>/redirect</url-pattern>
+    </servlet-mapping>
+    
     <!-- Welcome File -->
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
