@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Student Registration API",
+    "description": "REST API for student registration and information management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students"]
+        },
+        "description": "Retrieve all students from the system"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Retrieve a specific student by ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Students by Major - Computer Science",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/major/Computer Science",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "major", "Computer Science"]
+        },
+        "description": "Get all students with Computer Science major"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Students by Major - Mathematics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/major/Mathematics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "major", "Mathematics"]
+        },
+        "description": "Get all students with Mathematics major"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Students by Major - Physics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/major/Physics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "major", "Physics"]
+        },
+        "description": "Get all students with Physics major"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Students by GPA >= 3.5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/filter?gpa=3.5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "filter"],
+          "query": [
+            {
+              "key": "gpa",
+              "value": "3.5"
+            }
+          ]
+        },
+        "description": "Filter students with GPA greater than or equal to 3.5"
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Students by GPA >= 3.8",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/filter?gpa=3.8",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "filter"],
+          "query": [
+            {
+              "key": "gpa",
+              "value": "3.8"
+            }
+          ]
+        },
+        "description": "Filter students with GPA greater than or equal to 3.8"
+      },
+      "response": []
+    },
+    {
+      "name": "Register New Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Frank\",\n  \"lastName\": \"Davis\",\n  \"email\": \"frank@example.com\",\n  \"major\": \"Engineering\",\n  \"gpa\": 3.7\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students"]
+        },
+        "description": "Register a new student"
+      },
+      "response": []
+    },
+    {
+      "name": "Register Another Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Grace\",\n  \"lastName\": \"Lee\",\n  \"email\": \"grace@example.com\",\n  \"major\": \"Biology\",\n  \"gpa\": 3.6\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students"]
+        },
+        "description": "Register another new student"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"alice.updated@example.com\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 3.95\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Update student information (ID 1)"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Another Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Smith\",\n  \"email\": \"bob.updated@example.com\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 3.75\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students/2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "students", "2"]
+        },
+        "description": "Update student information (ID 2)"
+      },
+      "response": []
+    }
+  ]
+}

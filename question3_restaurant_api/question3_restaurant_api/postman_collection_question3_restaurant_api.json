@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Question3 Restaurant API",
+    "_postman_id": "c3f6d2d8-0000-4000-8000-000000000000",
+    "description": "Postman collection for the Question3 Restaurant Menu API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Menu Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu"]
+        }
+      }
+    },
+    {
+      "name": "Get Menu Item by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Items by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/category/{{category}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","category","{{category}}"]
+        }
+      },
+      "variable": [
+        { "key": "category", "value": "Dessert" }
+      ]
+    },
+    {
+      "name": "Get Available Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/available?available=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","available"],
+          "query": [ { "key": "available", "value": "true" } ]
+        }
+      }
+    },
+    {
+      "name": "Search Menu Items by Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/search?name={{q}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","search"],
+          "query": [ { "key": "name", "value": "salmon" } ]
+        }
+      }
+    },
+    {
+      "name": "Create Menu Item (POST)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Iced Tea\",\n  \"description\": \"Refreshing\",\n  \"price\": 2.75,\n  \"category\": \"Beverage\",\n  \"available\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/menu",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu"]
+        }
+      }
+    },
+    {
+      "name": "Toggle Availability (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/{{id}}/availability",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","{{id}}","availability"]
+        }
+      }
+    },
+    {
+      "name": "Delete Menu Item",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/menu/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","menu","{{id}}"]
+        }
+      }
+    }
+  ]
+}
